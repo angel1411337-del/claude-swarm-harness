@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/specification/main/schema/mcp.schema.json",
+  "mcpServers": {
+    "git": {
+      "command": "npx",
+      "args": ["-y", "@cyanheads/git-mcp-server"],
+      "env": {
+        "MCP_LOG_LEVEL": "info",
+        "GIT_SIGN_COMMITS": "false"
+      },
+      "description": "Git operations including worktree management, conflict detection, and merge coordination",
+      "required": true,
+      "tools": [
+        "git_status",
+        "git_log",
+        "git_diff",
+        "git_branch",
+        "git_checkout",
+        "git_commit",
+        "git_push",
+        "git_pull",
+        "git_merge",
+        "git_worktree",
+        "git_stash",
+        "git_reset",
+        "git_tag",
+        "git_set_working_dir",
+        "git_clear_working_dir"
+      ]
+    },
+    "pytest": {
+      "command": "uvx",
+      "args": ["mcp-pytest-runner"],
+      "description": "Intelligent pytest execution with structured results for contract test enforcement",
+      "required": true,
+      "tools": [
+        "discover_tests",
+        "run_tests"
+      ],
+      "notes": "Requires Python 3.10+ and uv installed (pip install uv)"
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@0xshariq/github-mcp-server"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "description": "GitHub integration for PR automation, issue tracking, and CI/CD workflows",
+      "required": false,
+      "tools": [
+        "create_pull_request",
+        "get_pull_request",
+        "list_pull_requests",
+        "merge_pull_request",
+        "create_issue",
+        "list_issues",
+        "get_file_contents",
+        "push_files",
+        "create_branch",
+        "search_code",
+        "list_commits"
+      ],
+      "notes": "Requires GITHUB_TOKEN environment variable with repo and workflow scopes"
+    }
+  },
+  "settings": {
+    "autoConnect": true,
+    "timeout": 60000,
+    "retryAttempts": 3
+  }
+}
